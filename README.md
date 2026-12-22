@@ -1,4 +1,4 @@
-# Ace Combat 8: Wings of Theve - Better Enemy AI Pilots
+# ACE COMBAT 8: WINGS OF THEVE - Better Enemy AI Pilots Mod
 
 Makes enemy pilots in ACE COMBAT 8: WINGS OF THEVE (Steam) fly and fight harder, with an in-game menu to choose how much.
 
