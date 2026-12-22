@@ -9,16 +9,41 @@ This is an unofficial update of [Ace Pilots 0.1.0 by michael319 (Mike-0000)](htt
 ## Requirements
 
 - ACE COMBAT 8 on Steam, build 27079173
-- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), already working for this game with an offline launch set up (not included)
+- UE4SS, which the Full download includes
 
 ## Install
 
-1. Close the game.
-2. Download [`AcePilots-Unofficial-27079173-ModOnly.zip`](https://github.com/OswaldLoh/ace-pilots-unofficial/releases/latest/download/AcePilots-Unofficial-27079173-ModOnly.zip) and extract it.
-3. Copy the `AcePilotsMod` folder into `Game\Binaries\Win64\ue4ss\Mods\` in the game folder. Replace the files if you have the original version. Your `acepilots.ini` settings are kept.
-4. Start the game the way you normally do for mods.
+| Your setup | Download |
+| --- | --- |
+| No UE4SS yet | [`AcePilots-Unofficial-27079173-Full.zip`](https://github.com/OswaldLoh/ace-pilots-unofficial/releases/latest/download/AcePilots-Unofficial-27079173-Full.zip): the mod, UE4SS and the offline launch file |
+| Already have UE4SS, AC8 Tweaks (frame generation) or another mod that includes UE4SS | [`AcePilots-Unofficial-27079173-ModOnly.zip`](https://github.com/OswaldLoh/ace-pilots-unofficial/releases/latest/download/AcePilots-Unofficial-27079173-ModOnly.zip): only the mod |
 
-To uninstall, delete the `AcePilotsMod` folder from `Mods`.
+No mod manager is needed.
+
+> **Do not install the Full zip over an existing UE4SS or AC8 Tweaks setup.** A second loader file (`dwmapi.dll`) can stop those mods from working.
+
+### Full
+
+1. Close the game. In Steam, right-click ACE COMBAT 8 > Manage > Browse local files.
+2. Copy the `Game` and `EasyAntiCheat` folders from the zip into that folder. Merge if Windows asks. No game file is replaced.
+3. In Steam, open Properties > General > Launch Options and paste this whole line:
+
+   ```
+   cmd /d /c "set EOS_USE_ANTICHEATCLIENTNULL=1&& %command% -anticheat_settings=AC8_Offline.json"
+   ```
+4. Start the game from Steam and play offline single player.
+
+To go back online, clear the launch option and delete `Game\Binaries\Win64\dwmapi.dll`.
+
+### ModOnly
+
+1. Close the game.
+2. Copy the `AcePilotsMod` folder into `Game\Binaries\Win64\ue4ss\Mods\`. Replace the files if you have the original version. Your `acepilots.ini` settings are kept.
+3. Start the game the way you normally do for mods.
+
+### Uninstall
+
+Delete `Game\Binaries\Win64\ue4ss\Mods\AcePilotsMod`. If you used the Full zip and have no other UE4SS mods, also clear the launch option and delete `Game\Binaries\Win64\dwmapi.dll`, `Game\Binaries\Win64\ue4ss` and `EasyAntiCheat\AC8_Offline.json`.
 
 ## Controls
 
@@ -58,7 +83,7 @@ installed: plane flight values hooked in 15 plane classes
 
 If it says the code differs from build 27079173, the game has been updated again. The native part then stays off, but pilot rank and the aggression switches still work.
 
-Tested in one 39-minute offline session on build 27079173.
+The mod and the bundled UE4SS version were tested together in one 39-minute offline session on build 27079173. That session used a different offline launcher, so the Full zip's launch option, which comes from the original mod, has **not** been retested on this build.
 
 ## Build from source
 
@@ -70,6 +95,16 @@ cl /O2 /W4 /EHsc /MT /LD acepilots_hook.cpp /link user32.lib gdi32.lib
 
 Compared with the original source, only the build-specific addresses, one byte signature and the build number in messages changed.
 
+## Repository layout
+
+- `AcePilotsMod`: the mod
+- `runtime`: unmodified UE4SS and the offline launch file, as shipped in the Full zip
+- `src`: source of `acepilots_hook.dll`
+
 ## Credits and licence
 
-Original mod by michael319 (Mike-0000). MIT licence, see [LICENSE](LICENSE). Not affiliated with Bandai Namco.
+- Original mod by michael319 (Mike-0000), MIT licence, see [LICENSE](LICENSE).
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) v3.0.1-1152-ge3ba1016 by the UE4SS-RE team, MIT licence, bundled unmodified from the [official build](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental).
+- Offline launch method first published with "FOV Change" by 4598llj.
+
+UE4SS keeps its own licence in `runtime/Game/Binaries/Win64/ue4ss/LICENSE`. Not affiliated with Bandai Namco.
