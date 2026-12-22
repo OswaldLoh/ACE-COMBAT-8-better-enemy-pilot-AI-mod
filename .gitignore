@@ -1,0 +1,8 @@
+acepilots.ini
+acepilots.log
+acepilots_scripts.ini
+*.obj
+*.exp
+*.lib
+*.exe
+src/*.dll
