@@ -14,7 +14,7 @@ This is an unofficial update of [Ace Pilots 0.1.0 by michael319 (Mike-0000)](htt
 ## Install
 
 1. Close the game.
-2. Click **Code > Download ZIP** above and extract it.
+2. Download [`AcePilots-Unofficial-27079173-ModOnly.zip`](https://github.com/OswaldLoh/ace-pilots-unofficial/releases/latest/download/AcePilots-Unofficial-27079173-ModOnly.zip) and extract it.
 3. Copy the `AcePilotsMod` folder into `Game\Binaries\Win64\ue4ss\Mods\` in the game folder. Replace the files if you have the original version. Your `acepilots.ini` settings are kept.
 4. Start the game the way you normally do for mods.
 
