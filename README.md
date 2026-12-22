@@ -1,4 +1,4 @@
-# Ace Pilots: unofficial update for ACE COMBAT 8
+# Ace Combat 8: Wings of Theve - Better Enemy AI Pilots
 
 Makes enemy pilots in ACE COMBAT 8: WINGS OF THEVE (Steam) fly and fight harder, with an in-game menu to choose how much.
 
